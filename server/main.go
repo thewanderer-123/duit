@@ -2,11 +2,12 @@ package main
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json"		
 	"html/template"
 	"log"
 	"net/http"
 	"os"
+
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -38,7 +39,7 @@ func main() {
 			internalErr(w, err)
 			return
 		}
-
+		
 		tmpl.Execute(w, PageData{
 			projects,
 			tasks,
@@ -52,12 +53,13 @@ func main() {
 			internalErr(w, err)
 			return
 		}
-
+		
 		response, err := json.Marshal(tasks) // todo: handle err
 		if err != nil {
 			internalErr(w, err)
 			return
 		}
+		// fmt.Println(tasks)			
 		w.Write(response) // todo: handle err
 	})
 

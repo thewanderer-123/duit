@@ -74,6 +74,11 @@
                     border: 1px solid var(--outline);
                     border-radius: 50%;
                 }
+
+                .Description{
+                    font-size: 0.9rem;
+                    color: var(--outline);
+                }
             </style>
 
             <h1>Inbox</h1>
@@ -82,6 +87,11 @@
                     <li>
                         <button class="check"></button>
                         <p>{{.Title}}</p>
+                        <p class="Description">
+                            {{if .Description}}
+                                {{.Description}}
+                            {{end}}
+                        </p>
                     </li>
                 {{end}}
             </ul>

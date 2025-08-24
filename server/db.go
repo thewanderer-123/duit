@@ -10,6 +10,7 @@ import (
 type Task struct {
 	Title string `json:"title"`
 	Done bool `json:"done"`
+	Description *string `json:"description"`
 }
 
 type Project struct {
@@ -17,7 +18,7 @@ type Project struct {
 	Id string
 }
 
-const tasksQuery string = "SELECT title, done FROM tasks WHERE project_id=$1"
+const tasksQuery string = "SELECT title, done, description FROM tasks WHERE project_id=$1"
 
 func homeData(dbpool *pgxpool.Pool, ctx context.Context, id string) ([]Project, []Task, error) {
 	batch := pgx.Batch{}
